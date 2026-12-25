@@ -528,3 +528,78 @@ button:focus .animate-marquee,
   font-style: italic;
   color: #e4e4e7;
 }
+
+/* ============================================================
+ * Minimal monochrome theme
+ * Flat corners, one font, black & white only.
+ * ============================================================ */
+:root {
+  --color-ps-blue: #ffffff;
+  --color-ps-blue-glow: transparent;
+  --color-ps-black: #000000;
+  --color-ps-surface: #000000;
+  --color-ps-card: #000000;
+  --color-ps-border: rgba(255, 255, 255, 0.35);
+  --font-inter: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --radius-ps-xl: 0;
+  --radius-ps-2xl: 0;
+  --radius-ps-3xl: 0;
+}
+
+html, body {
+  background: #000000 !important;
+  color: #ffffff !important;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+}
+
+/* Single font everywhere, including mono/code/inputs/buttons. */
+html, body, #root, #root * , #root *::before, #root *::after {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+  border-radius: 0 !important;
+}
+
+/* No rounded corners anywhere in the app, including scrollbars and overlays. */
+* , *::before, *::after {
+  border-radius: 0 !important;
+}
+
+/* Black & white only: remove every hue, keep the brightness contrast. */
+#root {
+  background: #000000 !important;
+  color: #ffffff !important;
+  -webkit-filter: grayscale(1) contrast(1.15);
+  filter: grayscale(1) contrast(1.15);
+}
+
+/* Flat surfaces: no glow, no gradient, no soft shadows. */
+#root * {
+  text-shadow: none !important;
+  -webkit-text-shadow: none !important;
+}
+
+.ps5-bg, .glass-panel, .glass-card {
+  background: #000000 !important;
+  background-image: none !important;
+}
+
+.ps5-bg { background-color: #000000 !important; }
+
+.glass-card {
+  border: 1px solid #ffffff !important;
+}
+
+.glass-card:hover, .glass-card:focus {
+  border-color: #ffffff !important;
+  transform: none !important;
+}
+
+::selection {
+  background: #ffffff;
+  color: #000000;
+}
+
+/* Scrollbars: square, monochrome. */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #000000; }
+::-webkit-scrollbar-thumb { background: #ffffff; border-radius: 0 !important; }
+::-webkit-scrollbar-thumb:hover { background: #cccccc; }
